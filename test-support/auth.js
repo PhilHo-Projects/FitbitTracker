@@ -14,12 +14,14 @@ export async function createTestAuth(env) {
   const pool = new (memory.adapters.createPg().Pool)();
   await applyMigrations(pool);
 
-  const seeder = createAuth({ pool, env, allowSignUp: true });
+  // pg-mem cannot run Better Auth's pg_catalog schema introspection, so the check is off
+  // here; db/migrations is verified against real Postgres before each Better Auth bump.
+  const seeder = createAuth({ pool, env, allowSignUp: true, validateSchema: false });
   await seeder.api.signUpEmail({
     body: { email: OWNER_EMAIL, password: OWNER_PASSWORD, name: 'Owner' },
   });
 
-  return { auth: createAuth({ pool, env }), pool };
+  return { auth: createAuth({ pool, env, validateSchema: false }), pool };
 }
 
 // Better Auth rejects state-changing requests without an Origin header, the

@@ -54,3 +54,9 @@ test('session cookies allow the top-level Google OAuth callback redirect', () =>
 
   assert.equal(auth.options.advanced.defaultCookieAttributes.sameSite, 'lax');
 });
+
+test('Better Auth validates the live schema unless a pg-mem harness opts out', () => {
+  const env = { DASHBOARD_SESSION_SECRET: secret };
+
+  assert.equal(createAuth({ pool: pool(), env }).options.advanced.database.validateSchema, true);
+});

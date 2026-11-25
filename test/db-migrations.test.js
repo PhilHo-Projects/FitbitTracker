@@ -31,6 +31,7 @@ test('migrations create the permanent health archive tables once', async () => {
     '009_sleep_overview.sql',
     '010_sync_recovery.sql',
     '011_operational_snapshots.sql',
+    '012_drop_account_issuer.sql',
   ]);
   assert.deepEqual(second, []);
   assert.deepEqual(
