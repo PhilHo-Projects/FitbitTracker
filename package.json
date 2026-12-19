@@ -27,14 +27,14 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1153.0",
     "archiver": "^7.0.1",
-    "better-auth": "1.7.28",
+    "better-auth": "1.7.31",
     "dotenv": "^16.6.1",
     "express": "^4.19.2",
     "pg": "^8.23.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "pg-mem": "^3.0.14",
     "tailwindcss": "^3.4.4"
   }
